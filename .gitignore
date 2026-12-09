@@ -1,0 +1,20 @@
+# Contraseña de MySQL
+local.properties
+
+# Archivos compilados
+target/
+
+# Configuración de Eclipse
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+
+# Otros editores
+.idea/
+*.iml
+.vscode/
+
+# Archivo genérico de Spring
+HELP.md

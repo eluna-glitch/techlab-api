@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tinta &amp; Café | Librería</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <!------------------->
+    <header class="encabezado">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <a href="#" class="logo">Tinta &amp; Café</a>
+        <nav>
+          <ul class="menu d-flex flex-wrap list-unstyled gap-3 m-0">
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#categorias">Categorías</a></li>
+            <li>
+              <a href="#" id="abrir-carrito">
+                Carrito (<span id="cart-counter-nav">0</span>)
+              </a>
+            </li>
+            <li><a href="#pedidos">Pedidos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!------------------->
+      <section class="portada text-center">
+        <div class="container">
+          <h1>Libros para leer despacio</h1>
+          <p>
+            Clásicos, novelas y cuentos para todas las edades. Y para acompañar
+            la lectura, un buen café de nuestra cafetería.
+          </p>
+          <a href="#productos" class="btn btn-tienda btn-lg">Ver productos</a>
+        </div>
+      </section>
+
+      <!------------------->
+      <section id="productos" class="container my-5">
+        <h2 class="titulo-seccion">Productos</h2>
+
+        <div class="filtros row g-2 mb-4">
+          <div class="col-12 col-md-5">
+            <input
+              type="search"
+              id="buscador"
+              class="form-control"
+              placeholder="Buscar por nombre o ID..."
+            />
+          </div>
+          <div class="col-12 col-md-5">
+            <select id="filtro-categoria" class="form-select">
+              <option value="">Todas las categorías</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-2">
+            <button type="button" id="abrir-formulario" class="btn btn-tienda w-100">
+              Agregar producto
+            </button>
+          </div>
+        </div>
+
+        <div id="productos-container" class="grilla-productos">
+          <p class="text-center text-muted">Cargando productos...</p>
+        </div>
+      </section>
+
+      <!------------------->
+      <section id="categorias" class="container my-5">
+        <h2 class="titulo-seccion">Categorías</h2>
+
+        <form id="categoria-form" class="row g-2 mb-4 justify-content-center" novalidate>
+          <div class="col-12 col-md-5">
+            <input
+              id="categoria-nombre"
+              class="form-control"
+              placeholder="Nombre de la nueva categoría"
+            />
+          </div>
+          <div class="col-12 col-md-auto">
+            <button type="submit" class="btn btn-tienda w-100">Agregar categoría</button>
+          </div>
+        </form>
+
+        <div id="categorias-container" class="grilla-categorias">
+          <p class="text-center text-muted">Cargando categorías...</p>
+        </div>
+      </section>
+
+      <!------------------->
+      <section id="pedidos" class="container my-5">
+        <h2 class="titulo-seccion">Mis pedidos</h2>
+        <div id="pedidos-container">
+          <p class="text-center text-muted">Cargando pedidos...</p>
+        </div>
+      </section>
+    </main>
+
+    <!------------------->
+    <aside id="cart-sidebar" class="cart-sidebar">
+      <div class="cart-header">
+        <h3>Carrito <span id="cart-counter" class="cart-counter">0</span></h3>
+        <button id="cerrar-carrito" class="btn-close" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="cart-content">
+        <ul id="carrito-items" class="cart-items list-unstyled">
+          <!------------------->
+        </ul>
+
+        <div class="cart-footer">
+          <div class="cart-total">
+            <strong>Total: <span id="carrito-total">$ 0,00</span></strong>
+          </div>
+          <div class="cart-actions">
+            <button id="vaciar-carrito" class="btn btn-outline-secondary">Vaciar</button>
+            <button id="realizar-compra" class="btn btn-tienda">Comprar</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+    <!------------------->
+    <div class="modal fade" id="productoModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <form id="producto-form" class="modal-content" novalidate>
+          <div class="modal-header">
+            <h5 class="modal-title" id="producto-modal-titulo">Agregar producto</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body row g-3">
+            <div class="col-12 col-md-4">
+              <label for="producto-tipo" class="form-label">Tipo</label>
+              <select id="producto-tipo" class="form-select">
+                <option value="GENERAL">Libro / general</option>
+                <option value="BEBIDA">Bebida</option>
+                <option value="COMIDA">Comida</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-8">
+              <label for="producto-nombre" class="form-label">Nombre</label>
+              <input id="producto-nombre" class="form-control" required />
+            </div>
+            <div class="col-12">
+              <label for="producto-descripcion" class="form-label">Descripción</label>
+              <textarea id="producto-descripcion" class="form-control" rows="2"></textarea>
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="producto-precio" class="form-label">Precio</label>
+              <input id="producto-precio" type="number" min="0.01" step="0.01" class="form-control" required />
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="producto-stock" class="form-label">Stock</label>
+              <input id="producto-stock" type="number" min="0" step="1" class="form-control" required />
+            </div>
+            <div class="col-12 col-md-6">
+              <label for="producto-categoria" class="form-label">Categoría</label>
+              <select id="producto-categoria" class="form-select">
+                <option value="">Sin categoría</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label for="producto-imagen" class="form-label">URL de la imagen</label>
+              <input id="producto-imagen" type="url" class="form-control" placeholder="https://..." />
+            </div>
+            <div class="col-12 col-md-6 campo-bebida">
+              <label for="producto-volumen" class="form-label">Volumen (litros)</label>
+              <input id="producto-volumen" type="number" min="0.01" step="0.01" class="form-control" />
+            </div>
+            <div class="col-12 col-md-6 campo-comida">
+              <label for="producto-vencimiento" class="form-label">Fecha de vencimiento</label>
+              <input id="producto-vencimiento" type="date" class="form-control" />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-tienda">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!------------------->
+    <div class="modal fade" id="compraExitosaModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header encabezado-modal">
+            <h5 class="modal-title">¡Pedido realizado!</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body text-center">
+            <h4>Tu pedido #<span id="modal-pedido-id"></span> quedó registrado</h4>
+            <p class="text-muted">Lo vas a ver en "Mis pedidos" con estado PENDIENTE.</p>
+            <p><strong>Total: <span id="modal-total"></span></strong></p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-tienda" data-bs-dismiss="modal">Seguir comprando</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!------------------->
+    <div id="mensajes" class="zona-mensajes"></div>
+
+    <!------------------->
+    <footer class="pie">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <p class="logo m-0">Tinta &amp; Café</p>        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
